@@ -1,0 +1,21 @@
+TITLE prog16A.asm
+DOSSEG
+.MODEL SMALL
+.STACK 100H
+.DATA
+.CODE
+    MOV AX, @DATA
+    MOV DS, AX
+
+A:
+    MOV AH, 02h
+    MOV DL, 2Eh
+    INT 21h
+
+    ADD DL, 05h
+
+    LOOP A
+
+    MOV AH, 4Ch
+    INT 21h
+END
